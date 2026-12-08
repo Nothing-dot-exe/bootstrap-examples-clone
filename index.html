@@ -1,551 +1,106 @@
 <!doctype html>
-<html lang="en" data-bs-theme="auto">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Quickly get a project started with any of our examples ranging from using parts of the framework to custom components and layouts." />
-    <title>Examples · Bootstrap v5.3</title>
-
-    <script src="examples/assets/js/color-modes.js"></script>
-
-    <link href="examples/assets/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="assets/css/docs.css" rel="stylesheet" />
-    <link href="assets/css/clone-enhancements.css" rel="stylesheet" />
-
-    <link rel="icon" href="assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="assets/img/favicons/favicon.ico" />
-    <meta name="theme-color" content="#712cf9" />
+    <title>UI Templates — 40 Ready-to-Copy Layouts</title>
+    <link rel="stylesheet" href="assets/css/minimal.css" />
   </head>
   <body>
-    <div class="skippy visually-hidden-focusable overflow-hidden">
-      <div class="container-xl">
-        <a class="d-inline-flex p-2 m-1" href="#content">Skip to main content</a>
-      </div>
-    </div>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark">UI</span>
+          <span>Templates</span>
+          <span class="brand-count">40</span>
+        </div>
 
-    <!-- Official Bootstrap SVG Sprite + UI Action Icons -->
-    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
-      <symbol id="box-seam" viewBox="0 0 16 16">
-        <path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2l-2.218-.887zm3.564 1.426L5.596 5 8 5.961 14.154 3.5l-2.404-.961zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464L7.443.184z" />
-      </symbol>
-      <symbol id="check2" viewBox="0 0 16 16">
-        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" />
-      </symbol>
-      <symbol id="circle-half" viewBox="0 0 16 16">
-        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z" />
-      </symbol>
-      <symbol id="clipboard" viewBox="0 0 16 16">
-        <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z" />
-        <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z" />
-      </symbol>
-      <symbol id="lightning-charge-fill" viewBox="0 0 16 16">
-        <path d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09z" />
-      </symbol>
-      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
-        <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z" />
-        <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z" />
-      </symbol>
-      <symbol id="sun-fill" viewBox="0 0 16 16">
-        <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z" />
-      </symbol>
-      <symbol id="three-dots" viewBox="0 0 16 16">
-        <path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" />
-      </symbol>
-      <symbol id="bd-search-icon" viewBox="0 0 16 16">
-        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
-      </symbol>
-      <symbol id="eye-fill" viewBox="0 0 16 16">
-        <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0" />
-        <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7" />
-      </symbol>
-      <symbol id="code-slash" viewBox="0 0 16 16">
-        <path d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0" />
-      </symbol>
-      <symbol id="file-code" viewBox="0 0 16 16">
-        <path d="M6.646 5.646a.5.5 0 1 1 .708.708L5.707 8l1.647 1.646a.5.5 0 0 1-.708.708l-2-2a.5.5 0 0 1 0-.708zm2.708 0a.5.5 0 1 0-.708.708L10.293 8 8.646 9.646a.5.5 0 0 0 .708.708l2-2a.5.5 0 0 0 0-.708z" />
-        <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1" />
-      </symbol>
-      <symbol id="download" viewBox="0 0 16 16">
-        <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
-        <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
-      </symbol>
-      <symbol id="box-arrow-up-right" viewBox="0 0 16 16">
-        <path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5" />
-        <path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z" />
-      </symbol>
-      <symbol id="display" viewBox="0 0 16 16">
-        <path d="M0 4s0-2 2-2h12s2 0 2 2v6s0 2-2 2h-4q0 1 .25 1.5H11a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1h.75Q6 13 6 12H2s-2 0-2-2zm1.398-.855a.76.76 0 0 0-.254.302A1.5 1.5 0 0 0 1 4.01V10c0 .325.078.502.145.602q.105.156.302.254a1.5 1.5 0 0 0 .538.143L2.01 11H14c.325 0 .502-.078.602-.145a.76.76 0 0 0 .254-.302 1.5 1.5 0 0 0 .143-.538L15 9.99V4c0-.325-.078-.502-.145-.602a.76.76 0 0 0-.302-.254A1.5 1.5 0 0 0 13.99 3H2c-.325 0-.502.078-.602.145" />
-      </symbol>
-      <symbol id="tablet" viewBox="0 0 16 16">
-        <path d="M12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
-        <path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
-      </symbol>
-      <symbol id="phone" viewBox="0 0 16 16">
-        <path d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
-        <path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
-      </symbol>
-      <symbol id="arrow-clockwise" viewBox="0 0 16 16">
-        <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z" />
-        <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466" />
-      </symbol>
-    </svg>
-
-    <!-- Official Bootstrap Top Navbar -->
-    <header class="navbar navbar-expand-lg bd-navbar sticky-top">
-      <nav class="container-xxl bd-gutter flex-wrap flex-lg-nowrap" aria-label="Main navigation">
-        <div class="d-lg-none" style="width: 4.25rem;"></div>
-        <a class="navbar-brand p-0 me-0 me-lg-2" href="#top" aria-label="Bootstrap">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 94" role="img" class="d-block my-1" height="32" width="40">
-            <title>Bootstrap</title>
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M24.509 0c-6.733 0-11.715 5.893-11.492 12.284.214 6.14-.064 14.092-2.066 20.577C8.943 39.365 5.547 43.485 0 44.014v5.972c5.547.529 8.943 4.649 10.951 11.153 2.002 6.485 2.28 14.437 2.066 20.577C12.794 88.106 17.776 94 24.51 94H93.5c6.733 0 11.714-5.893 11.491-12.284-.214-6.14.064-14.092 2.066-20.577 2.009-6.504 5.396-10.624 10.943-11.153v-5.972c-5.547-.529-8.934-4.649-10.943-11.153-2.002-6.484-2.28-14.437-2.066-20.577C105.214 5.894 100.233 0 93.5 0H24.508zM80 57.863C80 66.663 73.436 72 62.543 72H44a2 2 0 01-2-2V24a2 2 0 012-2h18.437c9.083 0 15.044 4.92 15.044 12.474 0 5.302-4.01 10.049-9.119 10.88v.277C75.317 46.394 80 51.21 80 57.863zM60.521 28.34H49.948v14.934h8.905c6.884 0 10.68-2.772 10.68-7.727 0-4.643-3.264-7.207-9.012-7.207zM49.948 49.2v16.458H60.91c7.167 0 10.964-2.876 10.964-8.281 0-5.406-3.903-8.178-11.425-8.178H49.948z" fill="currentColor"></path>
-          </svg>
-        </a>
-
-        <div class="d-flex">
-          <div class="bd-search">
-            <button type="button" class="bd-search-trigger" data-bs-toggle="modal" data-bs-target="#bdSearchDialog" aria-haspopup="dialog" aria-label="Search templates…">
-              <svg class="bi bd-search-trigger-icon" width="16" height="16" aria-hidden="true">
-                <use href="#bd-search-icon"></use>
-              </svg>
-              <span class="bd-search-trigger-label">Search templates…</span>
-              <span class="bd-search-trigger-shortcut">Ctrl K</span>
-            </button>
+        <div class="topbar-controls">
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+            </svg>
+            <input id="searchInput" class="search-input" type="search" placeholder="Search templates…" autocomplete="off" />
+            <span class="search-kbd">⌘K</span>
           </div>
-          <button class="navbar-toggler d-flex d-lg-none order-3 p-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdNavbar" aria-controls="bdNavbar" aria-label="Toggle navigation">
-            <svg class="bi" aria-hidden="true"><use xlink:href="#three-dots"></use></svg>
+
+          <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle light / dark">
+            <svg id="themeIconSun" class="hidden" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708" />
+            </svg>
+            <svg id="themeIconMoon" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278" />
+            </svg>
           </button>
         </div>
-
-        <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" id="bdNavbar" aria-labelledby="bdNavbarOffcanvasLabel">
-          <div class="offcanvas-header px-4 pb-0">
-            <h5 class="offcanvas-title text-white" id="bdNavbarOffcanvasLabel">Bootstrap</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close" data-bs-target="#bdNavbar"></button>
-          </div>
-          <div class="offcanvas-body p-4 pt-0 p-lg-0">
-            <hr class="d-lg-none text-white-50" />
-            <ul class="navbar-nav flex-row flex-wrap bd-navbar-nav">
-              <li class="nav-item col-6 col-lg-auto">
-                <a class="nav-link py-2 px-0 px-lg-2" href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" rel="noopener">Docs</a>
-              </li>
-              <li class="nav-item col-6 col-lg-auto">
-                <a aria-current="true" class="nav-link py-2 px-0 px-lg-2 active" href="#content">Examples</a>
-              </li>
-              <li class="nav-item col-6 col-lg-auto">
-                <a class="nav-link py-2 px-0 px-lg-2" href="https://icons.getbootstrap.com/" target="_blank" rel="noopener">Icons</a>
-              </li>
-              <li class="nav-item col-6 col-lg-auto">
-                <a class="nav-link py-2 px-0 px-lg-2" href="https://themes.getbootstrap.com/" target="_blank" rel="noopener">Themes</a>
-              </li>
-              <li class="nav-item col-6 col-lg-auto">
-                <a class="nav-link py-2 px-0 px-lg-2" href="https://blog.getbootstrap.com/" target="_blank" rel="noopener">Blog</a>
-              </li>
-            </ul>
-
-            <hr class="d-lg-none text-white-50" />
-
-            <ul class="navbar-nav flex-row flex-wrap ms-md-auto">
-              <li class="nav-item col-6 col-lg-auto">
-                <a class="nav-link py-2 px-0 px-lg-2" href="https://github.com/twbs/bootstrap" target="_blank" rel="noopener">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 499.36" role="img" class="navbar-nav-svg" height="16" width="16">
-                    <title>GitHub</title>
-                    <path fill="currentColor" fill-rule="evenodd" d="M256 0C114.64 0 0 114.61 0 256c0 113.09 73.34 209 175.08 242.9 12.8 2.35 17.47-5.56 17.47-12.34 0-6.08-.22-22.18-.35-43.54-71.2 15.49-86.2-34.34-86.2-34.34-11.64-29.57-28.42-37.45-28.42-37.45-23.27-15.84 1.73-15.55 1.73-15.55 25.69 1.81 39.21 26.38 39.21 26.38 22.84 39.12 59.92 27.82 74.5 21.27 2.33-16.54 8.94-27.82 16.25-34.22-56.84-6.43-116.6-28.43-116.6-126.49 0-27.95 10-50.8 26.35-68.69-2.63-6.48-11.42-32.5 2.51-67.75 0 0 21.49-6.88 70.4 26.24a242.65 242.65 0 0 1 128.18 0c48.87-33.13 70.33-26.24 70.33-26.24 14 35.25 5.18 61.27 2.55 67.75 16.41 17.9 26.31 40.75 26.31 68.69 0 98.35-59.85 120-116.88 126.32 9.19 7.9 17.38 23.53 17.38 47.41 0 34.22-.31 61.83-.31 70.23 0 6.85 4.61 14.81 17.6 12.31C438.72 464.97 512 369.08 512 256.02 512 114.62 397.37 0 256 0z" />
-                  </svg>
-                  <small class="d-lg-none ms-2">GitHub</small>
-                </a>
-              </li>
-              <li class="nav-item col-6 col-lg-auto">
-                <a class="nav-link py-2 px-0 px-lg-2" href="https://x.com/getbootstrap" target="_blank" rel="noopener">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1227" role="img" class="navbar-nav-svg" height="16" width="16">
-                    <title>X</title>
-                    <path fill="currentColor" d="M714.163 519.284 1160.89 0h-105.86L667.137 450.887 357.328 0H0l468.492 681.821L0 1226.37h105.866l409.625-476.152 327.181 476.152H1200L714.137 519.284h.026ZM569.165 687.828l-47.468-67.894-377.686-540.24h162.604l304.797 435.991 47.468 67.894 396.2 566.721H892.476L569.165 687.854v-.026Z" />
-                  </svg>
-                  <small class="d-lg-none ms-2">X</small>
-                </a>
-              </li>
-              <li class="nav-item col-6 col-lg-auto">
-                <a class="nav-link py-2 px-0 px-lg-2" href="https://opencollective.com/bootstrap" target="_blank" rel="noopener">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" viewBox="0 0 40 41" role="img" class="navbar-nav-svg" height="16" width="16">
-                    <title>Open Collective</title>
-                    <path fill-opacity=".4" d="M32.8 21c0 2.4-.8 4.9-2 6.9l5.1 5.1c2.5-3.4 4.1-7.6 4.1-12 0-4.6-1.6-8.8-4-12.2L30.7 14c1.2 2 2 4.3 2 7z" />
-                    <path d="M20 33.7a12.8 12.8 0 0 1 0-25.6c2.6 0 5 .7 7 2.1L32 5a20 20 0 1 0 .1 31.9l-5-5.2a13 13 0 0 1-7 2z" />
-                  </svg>
-                  <small class="d-lg-none ms-2">Open Collective</small>
-                </a>
-              </li>
-
-              <li class="nav-item py-2 py-lg-1 col-12 col-lg-auto">
-                <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-white"></div>
-                <hr class="d-lg-none my-2 text-white-50" />
-              </li>
-
-              <li class="nav-item dropdown">
-                <button type="button" class="btn btn-link nav-link py-2 px-0 px-lg-2 dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-bs-display="static">
-                  <span class="d-lg-none" aria-hidden="true">Bootstrap</span><span class="visually-hidden">Bootstrap&nbsp;</span> v5.3 <span class="visually-hidden">(switch to other versions)</span>
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end">
-                  <li><h6 class="dropdown-header">v5 releases</h6></li>
-                  <li>
-                    <a class="dropdown-item d-flex align-items-center justify-content-between active" aria-current="true" href="#content">
-                      Latest (5.3.9)
-                      <svg class="bi" aria-hidden="true"><use xlink:href="#check2"></use></svg>
-                    </a>
-                  </li>
-                  <li><a class="dropdown-item" href="https://getbootstrap.com/docs/5.2/examples/" target="_blank" rel="noopener">v5.2.3</a></li>
-                  <li><a class="dropdown-item" href="https://getbootstrap.com/docs/5.1/examples/" target="_blank" rel="noopener">v5.1.3</a></li>
-                  <li><a class="dropdown-item" href="https://getbootstrap.com/docs/5.0/examples/" target="_blank" rel="noopener">v5.0.2</a></li>
-                  <li><hr class="dropdown-divider" /></li>
-                  <li><h6 class="dropdown-header">Previous releases</h6></li>
-                  <li><a class="dropdown-item" href="https://getbootstrap.com/docs/4.6/examples/" target="_blank" rel="noopener">v4.6.x</a></li>
-                  <li><a class="dropdown-item" href="https://getbootstrap.com/docs/3.4/getting-started/#examples" target="_blank" rel="noopener">v3.4.1</a></li>
-                </ul>
-              </li>
-
-              <li class="nav-item py-2 py-lg-1 col-12 col-lg-auto">
-                <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-white"></div>
-                <hr class="d-lg-none my-2 text-white-50" />
-              </li>
-
-              <li class="nav-item dropdown">
-                <button class="btn btn-link nav-link px-0 px-lg-2 py-2 dropdown-toggle d-flex align-items-center" id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme (auto)">
-                  <svg class="bi my-1 theme-icon-active" aria-hidden="true"><use href="#circle-half"></use></svg>
-                  <span class="d-lg-none ms-2" id="bd-theme-text">Toggle theme</span>
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme-text">
-                  <li>
-                    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
-                      <svg class="bi me-2 opacity-50" aria-hidden="true"><use href="#sun-fill"></use></svg>
-                      Light
-                      <svg class="bi ms-auto d-none" aria-hidden="true"><use href="#check2"></use></svg>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
-                      <svg class="bi me-2 opacity-50" aria-hidden="true"><use href="#moon-stars-fill"></use></svg>
-                      Dark
-                      <svg class="bi ms-auto d-none" aria-hidden="true"><use href="#check2"></use></svg>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
-                      <svg class="bi me-2 opacity-50" aria-hidden="true"><use href="#circle-half"></use></svg>
-                      Auto
-                      <svg class="bi ms-auto d-none" aria-hidden="true"><use href="#check2"></use></svg>
-                    </button>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </nav>
-    </header>
-
-    <!-- Search Modal -->
-    <div class="modal bd-search-modal fade" id="bdSearchDialog" tabindex="-1" aria-labelledby="bdSearchDialog-label" aria-hidden="true">
-      <div class="modal-dialog modal-lg modal-dialog-scrollable">
-        <div class="modal-content">
-          <form class="modal-header gap-3 border-0 pb-2" role="search" autocomplete="off" onsubmit="return false;">
-            <label class="visually-hidden" id="bdSearchDialog-label" for="bdSearchDialog-input">Search templates…</label>
-            <div class="input-group">
-              <span class="input-group-text bg-transparent border-end-0">
-                <svg class="bi" width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#bd-search-icon"></use></svg>
-              </span>
-              <input id="bdSearchDialog-input" type="search" class="form-control border-start-0" placeholder="Search all 40 Bootstrap templates (e.g. dashboard, album, pricing, rtl)…" autocomplete="off" spellcheck="false" enterkeyhint="search" />
-            </div>
-            <button type="button" class="btn-close flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
-          </form>
-          <div class="modal-body pt-0" id="bdSearchDialogResults"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Official Examples Hero -->
-    <header class="py-5 border-bottom" id="top">
-      <div class="container-xxl bd-gutter pt-md-1 pb-md-4">
-        <div class="row align-items-center">
-          <div class="col-xl-8">
-            <h1 class="bd-title mt-0">Examples</h1>
-            <p class="bd-subtitle">
-              Quickly get a project started with any of our examples ranging from using parts of the framework to custom components and layouts.
-            </p>
-            <div class="d-flex flex-column flex-md-row gap-3">
-              <a href="https://github.com/twbs/bootstrap/releases/download/v5.3.9/bootstrap-5.3.9-examples.zip" class="btn btn-lg bd-btn-lg btn-bd-primary d-flex align-items-center justify-content-center fw-semibold">
-                <svg class="bi me-2" aria-hidden="true"><use xlink:href="#box-seam"></use></svg>
-                Download examples
-              </a>
-              <a href="https://github.com/twbs/bootstrap/archive/v5.3.9.zip" class="btn btn-lg bd-btn-lg btn-outline-secondary">
-                Download source code
-              </a>
-            </div>
-          </div>
-          <div class="col-xl-4 mt-4 mt-xl-0">
-            <div class="card border shadow-sm">
-              <div class="card-body py-3 px-4">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                  <span class="fw-semibold">Bootstrap v5.3.9 Template Library</span>
-                  <span class="badge text-bg-primary rounded-pill" style="background-color: #712cf9 !important;">All 40 Included</span>
-                </div>
-                <p class="small text-body-secondary mb-2">
-                  Every official Bootstrap 5.3 example template with interactive responsive preview, dark/light mode testing, and one-click HTML &amp; snippet copy.
-                </p>
-                <div class="d-flex flex-wrap gap-2 small text-body-secondary">
-                  <span>6 Categories</span>
-                  <span>·</span>
-                  <span>10 Starters</span>
-                  <span>·</span>
-                  <span>RTL Included</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </header>
 
-    <!-- Category Filter & Live Search Bar -->
-    <section class="clone-filter-bar py-3" aria-label="Template filters">
-      <div class="container-xxl bd-gutter">
-        <div class="row g-2 align-items-center">
-          <div class="col-lg-8">
-            <div class="clone-filter-pills" id="categoryFilterPills"></div>
-          </div>
-          <div class="col-lg-4">
-            <div class="input-group input-group-sm">
-              <span class="input-group-text bg-body-tertiary">
-                <svg class="bi" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#bd-search-icon"></use></svg>
-              </span>
-              <input type="search" id="templateSearchInput" class="form-control" placeholder="Filter templates by name or keyword…" aria-label="Filter templates" />
-              <button class="btn btn-outline-secondary d-none" type="button" id="clearSearchBtn">Clear</button>
-            </div>
-          </div>
-        </div>
-        <div class="d-flex align-items-center justify-content-between mt-2">
-          <span class="small text-body-secondary" id="resultsCountLabel">Showing 40 of 40 templates</span>
-          <span class="small text-body-secondary d-none d-sm-inline">Tip: Click any thumbnail to open interactive preview · Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to search</span>
-        </div>
+    <main class="container">
+      <div class="filter-row">
+        <div id="categoryPills" class="pills"></div>
+        <div id="resultMeta" class="result-meta">40 of 40 templates</div>
       </div>
-    </section>
 
-    <!-- Main Content: All 40 Official Examples + Starters -->
-    <main class="bd-content order-1 py-5" id="content">
-      <div class="container-xxl bd-gutter">
-        <div class="bd-content">
-          <div id="examplesCategoriesRoot"></div>
+      <section id="templatesGrid" class="grid" aria-label="Templates"></section>
 
-          <section class="mb-5 pt-3 border-top" id="startersSection">
-            <h2 id="starters">Starters</h2>
-            <p class="text-body-secondary mb-4">
-              Functional examples of using Bootstrap in common JS frameworks like Webpack, Parcel, Vite, and more you can edit in StackBlitz.
-            </p>
-            <div class="row" id="startersGrid"></div>
-          </section>
-
-          <div id="emptySearchState" class="text-center py-5 d-none">
-            <h3 class="h4 mb-2">No matching templates found</h3>
-            <p class="text-body-secondary mb-3">Try clearing your search or selecting another category.</p>
-            <button type="button" class="btn btn-bd-primary" id="resetFiltersBtn">Show all 40 templates</button>
-          </div>
-        </div>
+      <div id="emptyState" class="empty hidden">
+        <h3>No matching templates</h3>
+        <p>Try another keyword or switch category.</p>
+        <button id="resetBtn" class="btn btn-primary" type="button">Show all</button>
       </div>
     </main>
 
-    <!-- Official Bootstrap Footer -->
-    <footer class="bd-footer py-4 py-md-5 mt-5 bg-body-tertiary">
-      <div class="container py-4 py-md-5 px-4 px-md-3 text-body-secondary">
-        <div class="row">
-          <div class="col-lg-3 mb-3">
-            <a class="d-inline-flex align-items-center mb-2 text-body-emphasis text-decoration-none" href="#top" aria-label="Bootstrap">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 94" role="img" class="d-block me-2" height="32" width="40">
-                <title>Bootstrap</title>
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M24.509 0c-6.733 0-11.715 5.893-11.492 12.284.214 6.14-.064 14.092-2.066 20.577C8.943 39.365 5.547 43.485 0 44.014v5.972c5.547.529 8.943 4.649 10.951 11.153 2.002 6.485 2.28 14.437 2.066 20.577C12.794 88.106 17.776 94 24.51 94H93.5c6.733 0 11.714-5.893 11.491-12.284-.214-6.14.064-14.092 2.066-20.577 2.009-6.504 5.396-10.624 10.943-11.153v-5.972c-5.547-.529-8.934-4.649-10.943-11.153-2.002-6.484-2.28-14.437-2.066-20.577C105.214 5.894 100.233 0 93.5 0H24.508zM80 57.863C80 66.663 73.436 72 62.543 72H44a2 2 0 01-2-2V24a2 2 0 012-2h18.437c9.083 0 15.044 4.92 15.044 12.474 0 5.302-4.01 10.049-9.119 10.88v.277C75.317 46.394 80 51.21 80 57.863zM60.521 28.34H49.948v14.934h8.905c6.884 0 10.68-2.772 10.68-7.727 0-4.643-3.264-7.207-9.012-7.207zM49.948 49.2v16.458H60.91c7.167 0 10.964-2.876 10.964-8.281 0-5.406-3.903-8.178-11.425-8.178H49.948z" fill="currentColor"></path>
-              </svg>
-              <span class="fs-5">Bootstrap</span>
-            </a>
-            <ul class="list-unstyled small">
-              <li class="mb-2">
-                Designed and built with all the love in the world by the
-                <a href="https://getbootstrap.com/docs/5.3/about/team/" target="_blank" rel="noopener">Bootstrap team</a>
-                with the help of
-                <a href="https://github.com/twbs/bootstrap/graphs/contributors" target="_blank" rel="noopener">our contributors</a>.
-              </li>
-              <li class="mb-2">
-                Code licensed <a href="https://github.com/twbs/bootstrap/blob/main/LICENSE" target="_blank" rel="license noopener">MIT</a>,
-                docs <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="license noopener">CC BY 3.0</a>.
-              </li>
-              <li class="mb-2">Currently v5.3.9.</li>
-            </ul>
+    <!-- Simple Minimal Preview & Code Modal -->
+    <div id="previewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-window">
+        <div class="modal-bar">
+          <div class="modal-title-group">
+            <h2 id="modalTitle" class="modal-title">Preview</h2>
+            <span id="modalCat" class="card-tag">Category</span>
           </div>
-          <div class="col-6 col-lg-2 offset-lg-1 mb-3">
-            <h5>Links</h5>
-            <ul class="list-unstyled">
-              <li class="mb-2"><a href="https://getbootstrap.com/" target="_blank" rel="noopener">Home</a></li>
-              <li class="mb-2"><a href="https://getbootstrap.com/docs/5.3/" target="_blank" rel="noopener">Docs</a></li>
-              <li class="mb-2"><a href="#content">Examples</a></li>
-              <li class="mb-2"><a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener">Icons</a></li>
-              <li class="mb-2"><a href="https://blog.getbootstrap.com/" target="_blank" rel="noopener">Blog</a></li>
-              <li class="mb-2"><a href="https://themes.getbootstrap.com/" target="_blank" rel="noopener">Themes</a></li>
-            </ul>
-          </div>
-          <div class="col-6 col-lg-2 mb-3">
-            <h5>Categories</h5>
-            <ul class="list-unstyled">
-              <li class="mb-2"><a href="#snippets">Snippets</a></li>
-              <li class="mb-2"><a href="#custom-components">Custom Components</a></li>
-              <li class="mb-2"><a href="#framework">Framework</a></li>
-              <li class="mb-2"><a href="#navbars">Navbars</a></li>
-              <li class="mb-2"><a href="#rtl">RTL</a></li>
-              <li class="mb-2"><a href="#integrations">Integrations</a></li>
-            </ul>
-          </div>
-          <div class="col-6 col-lg-2 mb-3">
-            <h5>Projects</h5>
-            <ul class="list-unstyled">
-              <li class="mb-2"><a href="https://github.com/twbs/bootstrap" target="_blank" rel="noopener">Bootstrap 5</a></li>
-              <li class="mb-2"><a href="https://github.com/twbs/bootstrap/tree/v4-dev" target="_blank" rel="noopener">Bootstrap 4</a></li>
-              <li class="mb-2"><a href="https://github.com/twbs/icons" target="_blank" rel="noopener">Icons</a></li>
-              <li class="mb-2"><a href="https://github.com/twbs/rfs" target="_blank" rel="noopener">RFS</a></li>
-              <li class="mb-2"><a href="https://github.com/twbs/examples" target="_blank" rel="noopener">Examples repo</a></li>
-            </ul>
-          </div>
-          <div class="col-6 col-lg-2 mb-3">
-            <h5>Community</h5>
-            <ul class="list-unstyled">
-              <li class="mb-2"><a href="https://github.com/twbs/bootstrap/issues" target="_blank" rel="noopener">Issues</a></li>
-              <li class="mb-2"><a href="https://github.com/twbs/bootstrap/discussions" target="_blank" rel="noopener">Discussions</a></li>
-              <li class="mb-2"><a href="https://github.com/sponsors/twbs" target="_blank" rel="noopener">Corporate sponsors</a></li>
-              <li class="mb-2"><a href="https://opencollective.com/bootstrap" target="_blank" rel="noopener">Open Collective</a></li>
-              <li class="mb-2"><a href="https://stackoverflow.com/questions/tagged/bootstrap-5" target="_blank" rel="noopener">Stack Overflow</a></li>
-            </ul>
+
+          <div class="modal-controls">
+            <div class="seg" role="group" aria-label="View mode">
+              <button type="button" class="seg-btn active" data-mode="preview">Preview</button>
+              <button type="button" class="seg-btn" data-mode="code">Code</button>
+            </div>
+
+            <div class="seg" role="group" aria-label="Viewport">
+              <button type="button" class="seg-btn active" data-vp="desktop">Desktop</button>
+              <button type="button" class="seg-btn" data-vp="mobile">Mobile</button>
+            </div>
+
+            <div class="seg" role="group" aria-label="Preview theme">
+              <button type="button" class="seg-btn active" data-ptheme="light">Light</button>
+              <button type="button" class="seg-btn" data-ptheme="dark">Dark</button>
+            </div>
+
+            <button id="modalCopyHtmlBtn" class="btn btn-primary" type="button">Copy HTML</button>
+            <button id="modalCopySnippetBtn" class="btn btn-ghost" type="button">Snippet</button>
+            <a id="modalOpenLink" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Open ↗</a>
+            <button id="modalCloseBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
           </div>
         </div>
-      </div>
-    </footer>
 
-    <!-- Fullscreen Interactive Preview & Code Inspector Modal -->
-    <div class="modal fade preview-modal" id="previewModal" tabindex="-1" aria-labelledby="previewModalTitle" aria-hidden="true">
-      <div class="modal-dialog modal-fullscreen">
-        <div class="modal-content">
-          <div class="modal-header">
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-              <h5 class="modal-title mb-0 fw-semibold" id="previewModalTitle">Template Preview</h5>
-              <span class="badge text-bg-secondary" id="previewCategoryBadge">Category</span>
-              <span class="badge text-bg-info d-none" id="previewRtlBadge">RTL</span>
-            </div>
-
-            <div class="d-flex align-items-center gap-2 flex-wrap ms-auto">
-              <button type="button" class="btn btn-sm btn-bd-primary d-inline-flex align-items-center" id="modalCopyFullBtn">
-                <svg class="bi me-1" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#clipboard"></use></svg>
-                Copy Full HTML
-              </button>
-              <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center" id="modalCopySnippetBtn">
-                <svg class="bi me-1" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#code-slash"></use></svg>
-                Copy Snippet
-              </button>
-              <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center" id="modalDownloadBtn" title="Download standalone HTML">
-                <svg class="bi me-1" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#download"></use></svg>
-                <span class="d-none d-md-inline">Download</span>
-              </button>
-              <a href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center" id="modalOpenTabBtn" title="Open standalone page">
-                <svg class="bi me-1" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#box-arrow-up-right"></use></svg>
-                <span class="d-none d-md-inline">Open</span>
-              </a>
-              <button type="button" class="btn-close ms-1" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
+        <div id="previewStage" class="modal-stage">
+          <div id="frameWrap" class="frame-wrap">
+            <iframe id="previewIframe" title="Template preview"></iframe>
           </div>
+        </div>
 
-          <div class="modal-body">
-            <!-- Toolbar: View Mode + Viewport + Theme -->
-            <div class="preview-toolbar">
-              <div class="btn-group btn-group-sm" role="group" aria-label="View mode">
-                <button type="button" class="btn btn-outline-secondary active" data-view-mode="preview" aria-pressed="true">
-                  <svg class="bi me-1" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#eye-fill"></use></svg>
-                  Live Preview
-                </button>
-                <button type="button" class="btn btn-outline-secondary" data-view-mode="code" aria-pressed="false">
-                  <svg class="bi me-1" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#file-code"></use></svg>
-                  Source Code
-                </button>
-              </div>
-
-              <div class="d-flex align-items-center gap-2 flex-wrap">
-                <div class="btn-group btn-group-sm" role="group" aria-label="Responsive viewport">
-                  <button type="button" class="btn btn-outline-secondary active" data-viewport="100%" title="Desktop view" aria-pressed="true">
-                    <svg class="bi" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#display"></use></svg>
-                    <span class="d-none d-sm-inline ms-1">Desktop</span>
-                  </button>
-                  <button type="button" class="btn btn-outline-secondary" data-viewport="768px" title="Tablet view (768px)" aria-pressed="false">
-                    <svg class="bi" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#tablet"></use></svg>
-                    <span class="d-none d-sm-inline ms-1">Tablet</span>
-                  </button>
-                  <button type="button" class="btn btn-outline-secondary" data-viewport="375px" title="Mobile view (375px)" aria-pressed="false">
-                    <svg class="bi" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#phone"></use></svg>
-                    <span class="d-none d-sm-inline ms-1">Mobile</span>
-                  </button>
-                </div>
-                <span class="small text-body-secondary d-none d-md-inline" id="previewViewportLabel">Desktop (100%)</span>
-              </div>
-
-              <div class="d-flex align-items-center gap-2">
-                <div class="btn-group btn-group-sm" role="group" aria-label="Preview color mode">
-                  <button type="button" class="btn btn-outline-secondary" data-preview-theme="light" title="Light theme" aria-pressed="false">
-                    <svg class="bi" width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#sun-fill"></use></svg>
-                    <span class="d-none d-sm-inline ms-1">Light</span>
-                  </button>
-                  <button type="button" class="btn btn-outline-secondary" data-preview-theme="dark" title="Dark theme" aria-pressed="false">
-                    <svg class="bi" width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#moon-stars-fill"></use></svg>
-                    <span class="d-none d-sm-inline ms-1">Dark</span>
-                  </button>
-                  <button type="button" class="btn btn-outline-secondary" data-preview-theme="auto" title="Auto theme" aria-pressed="false">
-                    <svg class="bi" width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#circle-half"></use></svg>
-                    <span class="d-none d-sm-inline ms-1">Auto</span>
-                  </button>
-                </div>
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="reloadPreviewBtn" title="Reload preview">
-                  <svg class="bi" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#arrow-clockwise"></use></svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Live Preview Stage -->
-            <div class="preview-stage" id="previewStage">
-              <div class="preview-frame-shell" id="previewFrameShell">
-                <iframe id="previewIframe" title="Bootstrap template interactive preview"></iframe>
-              </div>
-            </div>
-
-            <!-- Source Code Stage -->
-            <div class="code-stage d-none" id="codeStage">
-              <div class="code-stage-header">
-                <div class="d-flex align-items-center gap-1 flex-wrap" id="codeFileTabs"></div>
-                <div class="d-flex align-items-center gap-2">
-                  <span class="small text-secondary" id="codeMetaLabel"></span>
-                  <button type="button" class="btn btn-sm btn-outline-light" id="copyCurrentCodeBtn">
-                    <svg class="bi me-1" width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#clipboard"></use></svg>
-                    Copy This File
-                  </button>
-                </div>
-              </div>
-              <pre class="code-pre"><code id="codePre"></code></pre>
-            </div>
+        <div id="codeWrap" class="code-wrap hidden">
+          <div class="code-bar">
+            <div id="codeTabs" class="code-tabs"></div>
+            <button id="modalCopyFileBtn" class="btn btn-ghost" type="button" style="background:#21262d;color:#fff;border-color:#30363d;">Copy File</button>
           </div>
+          <pre class="code-pre"><code id="codePre"></code></pre>
         </div>
       </div>
     </div>
 
-    <!-- Clipboard Toast Notification -->
-    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
-      <div id="copyToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
-        <div class="d-flex">
-          <div class="toast-body d-flex align-items-center gap-2">
-            <svg class="bi text-success flex-shrink-0" width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#check2"></use></svg>
-            <span id="copyToastBody">Copied to clipboard.</span>
-          </div>
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-        </div>
-      </div>
-    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="examples/assets/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/examples-data.js"></script>
     <script src="assets/js/app.js"></script>
   </body>
