@@ -1,16 +1,23 @@
 (() => {
   'use strict';
 
-  const data = window.BOOTSTRAP_EXAMPLES_DATA;
+  const data = window.COMPONENTS_DATA;
   if (!data) {
-    console.error('BOOTSTRAP_EXAMPLES_DATA not loaded');
+    console.error('COMPONENTS_DATA not loaded');
     return;
   }
 
-  const bySlug = new Map(data.examples.map((ex) => [ex.slug, ex]));
+  const bySlug = new Map(data.items.map((it) => [it.slug, it]));
+  const sectionsById = new Map(data.sections.map((s) => [s.id, s]));
 
   // DOM
+  const brandHomeLink = document.getElementById('brandHomeLink');
+  const totalBadge = document.getElementById('totalBadge');
   const pillsEl = document.getElementById('categoryPills');
+  const sectionBar = document.getElementById('sectionBar');
+  const backToSectionsBtn = document.getElementById('backToSectionsBtn');
+  const sectionHeading = document.getElementById('sectionHeading');
+  const sectionSub = document.getElementById('sectionSub');
   const gridEl = document.getElementById('templatesGrid');
   const emptyEl = document.getElementById('emptyState');
   const searchInput = document.getElementById('searchInput');
@@ -38,14 +45,16 @@
   const toastEl = document.getElementById('toast');
 
   // State
-  let activeCategory = 'all';
+  let activeSection = 'all'; // 'all' (shows 15 section cards) or a sectionId
   let query = '';
-  let currentEx = null;
-  let modalMode = 'preview'; // 'preview' | 'code'
-  let viewport = 'desktop'; // 'desktop' | 'mobile'
-  let previewTheme = 'light'; // 'light' | 'dark'
+  let currentItem = null;
+  let modalMode = 'preview';
+  let viewport = 'desktop';
+  let previewTheme = 'light';
   let currentCodeText = '';
   let toastTimer = null;
+
+  if (totalBadge) totalBadge.textContent = String(data.items.length);
 
   function esc(str) {
     return String(str)
@@ -56,9 +65,12 @@
       .replace(/'/g, '&#39;');
   }
 
-  function extractSnippet(ex) {
-    const m = ex.fullHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-    if (!m) return ex.fullHtml.trim();
+  function extractSnippet(it) {
+    if (it.files && it.files[0] && it.files[0].name === 'component.html') {
+      return it.files[0].content;
+    }
+    const m = it.fullHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    if (!m) return it.fullHtml.trim();
     return m[1]
       .replace(/\s*<script[^>]*src="https:\/\/cdn\.jsdelivr\.net\/npm\/bootstrap@[^"]+"[^>]*><\/script>\s*/gi, '\n')
       .trim();
@@ -115,48 +127,90 @@
     }
   }
 
-  // Site theme
+  function syncAllMiniFramesTheme(theme) {
+    gridEl.querySelectorAll('.mini-frame-box iframe').forEach((ifr) => {
+      try {
+        const docEl = ifr.contentDocument && ifr.contentDocument.documentElement;
+        if (docEl) docEl.setAttribute('data-bs-theme', theme);
+      } catch (_) {}
+    });
+  }
+
   function applySiteTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     try {
-      localStorage.setItem('ui-templates-theme', theme);
+      localStorage.setItem('ui-components-theme', theme);
     } catch (_) {}
     if (themeIconSun && themeIconMoon) {
       themeIconSun.classList.toggle('hidden', theme !== 'dark');
       themeIconMoon.classList.toggle('hidden', theme === 'dark');
     }
+    syncAllMiniFramesTheme(theme);
   }
 
   function initTheme() {
     let saved = null;
     try {
-      saved = localStorage.getItem('ui-templates-theme');
+      saved = localStorage.getItem('ui-components-theme');
     } catch (_) {}
     const initial =
       saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     applySiteTheme(initial);
   }
 
-  // Filter Pills
+  // Scale mini-preview iframes cleanly to fit card width
+  function scaleMiniFrames() {
+    const siteTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    gridEl.querySelectorAll('.mini-frame-box').forEach((box) => {
+      const ifr = box.querySelector('iframe');
+      if (!ifr) return;
+      const boxW = box.clientWidth;
+      const boxH = box.clientHeight;
+      if (!boxW || !boxH) return;
+      const targetW = Number(box.dataset.scaleWidth || 1080);
+      const scale = boxW / targetW;
+      const targetH = Math.ceil(boxH / scale);
+      ifr.style.width = `${targetW}px`;
+      ifr.style.height = `${targetH}px`;
+      ifr.style.transform = `scale(${scale})`;
+
+      if (!ifr.dataset.themed) {
+        ifr.addEventListener('load', () => {
+          try {
+            const docEl = ifr.contentDocument && ifr.contentDocument.documentElement;
+            if (docEl) {
+              const curTheme = document.documentElement.getAttribute('data-theme') || siteTheme;
+              docEl.setAttribute('data-bs-theme', curTheme);
+            }
+          } catch (_) {}
+        });
+        ifr.dataset.themed = '1';
+      }
+    });
+  }
+
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scaleMiniFrames) : null;
+  if (ro && gridEl) ro.observe(gridEl);
+
   function renderPills() {
     const counts = new Map();
-    data.examples.forEach((ex) => {
-      counts.set(ex.categoryId, (counts.get(ex.categoryId) || 0) + 1);
+    data.items.forEach((it) => {
+      counts.set(it.sectionId, (counts.get(it.sectionId) || 0) + 1);
     });
 
     const items = [
-      { id: 'all', title: 'All', count: data.examples.length },
-      ...data.categories.map((c) => ({
-        id: c.id,
-        title: c.title,
-        count: counts.get(c.id) || 0,
+      { id: 'all', title: 'All Sections', count: data.sections.length },
+      ...data.sections.map((s) => ({
+        id: s.id,
+        title: s.title,
+        count: counts.get(s.id) || 0,
       })),
     ];
 
     pillsEl.innerHTML = items
       .map(
         (p) => `
-      <button type="button" class="pill ${activeCategory === p.id ? 'active' : ''}" data-cat="${esc(p.id)}">
+      <button type="button" class="pill ${activeSection === p.id ? 'active' : ''}" data-sec="${esc(p.id)}">
         <span>${esc(p.title)}</span>
         <span class="pill-num">${p.count}</span>
       </button>`
@@ -164,49 +218,127 @@
       .join('');
   }
 
-  // Grid
-  function renderGrid() {
+  function renderView() {
     const q = query.trim().toLowerCase();
-    const list = data.examples.filter((ex) => {
-      if (activeCategory !== 'all' && ex.categoryId !== activeCategory) return false;
+
+    // Case 1: Overview of all 15 sections (when no section selected and no search query)
+    if (activeSection === 'all' && !q) {
+      sectionBar.classList.add('hidden');
+      emptyEl.classList.add('hidden');
+      gridEl.classList.remove('hidden');
+
+      const counts = new Map();
+      data.items.forEach((it) => counts.set(it.sectionId, (counts.get(it.sectionId) || 0) + 1));
+
+      resultMetaEl.textContent = `${data.sections.length} component sections · ${data.items.length} total items`;
+
+      gridEl.innerHTML = data.sections
+        .map((sec) => {
+          const count = counts.get(sec.id) || 0;
+          return `
+          <article class="card section-card" data-open-sec="${esc(sec.id)}" tabindex="0" role="button" aria-label="Open ${esc(sec.title)} section">
+            <div class="card-thumb">
+              <img src="${esc(sec.thumb)}" alt="${esc(sec.title)} preview" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <h2 class="card-title">${esc(sec.title)}</h2>
+                <span class="card-tag">${count}</span>
+              </div>
+              <p class="card-desc">${esc(sec.description)}</p>
+              <div class="section-card-meta">
+                <span>${count} separated ${count === 1 ? 'item' : 'items'}</span>
+                <span class="section-card-arrow">Open →</span>
+              </div>
+            </div>
+          </article>`;
+        })
+        .join('');
+      return;
+    }
+
+    // Case 2: Inside a specific section OR global search across separated items
+    const secObj = activeSection !== 'all' ? sectionsById.get(activeSection) : null;
+    if (secObj && !q) {
+      sectionBar.classList.remove('hidden');
+      sectionHeading.textContent = secObj.title;
+      sectionSub.textContent = secObj.description;
+    } else if (secObj && q) {
+      sectionBar.classList.remove('hidden');
+      sectionHeading.textContent = `${secObj.title} — Search`;
+      sectionSub.textContent = `Filtering within ${secObj.title}`;
+    } else {
+      sectionBar.classList.add('hidden');
+    }
+
+    const list = data.items.filter((it) => {
+      if (activeSection !== 'all' && it.sectionId !== activeSection) return false;
       if (!q) return true;
+      const sTitle = (sectionsById.get(it.sectionId)?.title || '').toLowerCase();
       return (
-        ex.name.toLowerCase().includes(q) ||
-        ex.description.toLowerCase().includes(q) ||
-        ex.category.toLowerCase().includes(q) ||
-        ex.slug.toLowerCase().includes(q)
+        it.name.toLowerCase().includes(q) ||
+        it.description.toLowerCase().includes(q) ||
+        sTitle.includes(q) ||
+        it.slug.toLowerCase().includes(q)
       );
     });
 
-    resultMetaEl.textContent = `${list.length} of ${data.examples.length} templates`;
+    resultMetaEl.textContent = secObj
+      ? `${list.length} ${list.length === 1 ? 'component' : 'components'} in ${secObj.title}`
+      : `${list.length} matching components`;
+
     emptyEl.classList.toggle('hidden', list.length > 0);
     gridEl.classList.toggle('hidden', list.length === 0);
 
     gridEl.innerHTML = list
-      .map(
-        (ex) => `
-      <article class="card">
-        <div class="card-thumb" data-preview="${esc(ex.slug)}" tabindex="0" role="button" aria-label="Preview ${esc(ex.name)}">
-          <img src="${esc(ex.thumb)}" srcset="${esc(ex.thumb)}, ${esc(ex.thumb2x)} 2x" alt="${esc(ex.name)}" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="card-head">
-            <h2 class="card-title">${esc(ex.name)}</h2>
-            <span class="card-tag">${esc(ex.rtl ? 'RTL' : ex.category)}</span>
+      .map((it) => {
+        const sTitle = sectionsById.get(it.sectionId)?.title || it.sectionId;
+        const thumbMarkup =
+          it.previewMode === 'iframe'
+            ? `<div class="mini-frame-box" data-scale-width="${it.scaleWidth || 1080}">
+                 <iframe src="${esc(it.previewUrl)}" loading="lazy" tabindex="-1" title="${esc(it.name)} mini preview"></iframe>
+               </div>`
+            : `<img src="${esc(it.thumb)}" srcset="${esc(it.thumb)}, ${esc(it.thumb2x)} 2x" alt="${esc(it.name)}" loading="lazy">`;
+
+        return `
+        <article class="card">
+          <div class="card-thumb" data-preview="${esc(it.slug)}" tabindex="0" role="button" aria-label="Preview ${esc(it.name)}">
+            ${thumbMarkup}
           </div>
-          <p class="card-desc">${esc(ex.description)}</p>
-          <div class="card-actions">
-            <button type="button" class="btn btn-primary" data-preview="${esc(ex.slug)}">Preview</button>
-            <button type="button" class="btn btn-ghost" data-copy="${esc(ex.slug)}">Copy HTML</button>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="card-title">${esc(it.name)}</h2>
+              <span class="card-tag">${esc(it.rtl ? 'RTL' : sTitle)}</span>
+            </div>
+            <p class="card-desc">${esc(it.description)}</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary" data-preview="${esc(it.slug)}">Preview</button>
+              <button type="button" class="btn btn-ghost" data-copy="${esc(it.slug)}">Copy HTML</button>
+            </div>
           </div>
-        </div>
-      </article>`
-      )
+        </article>`;
+      })
       .join('');
+
+    requestAnimationFrame(scaleMiniFrames);
+  }
+
+  function selectSection(secId, updateHash = true) {
+    activeSection = sectionsById.has(secId) ? secId : 'all';
+    renderPills();
+    renderView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (updateHash && window.history && window.history.replaceState) {
+      if (activeSection === 'all') {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      } else {
+        window.history.replaceState(null, '', `#section=${encodeURIComponent(activeSection)}`);
+      }
+    }
   }
 
   // Modal helpers
-  function syncIframeTheme() {
+  function syncModalIframeTheme() {
     try {
       const docEl = previewIframe.contentDocument && previewIframe.contentDocument.documentElement;
       if (docEl) docEl.setAttribute('data-bs-theme', previewTheme);
@@ -241,14 +373,14 @@
     document.querySelectorAll('[data-ptheme]').forEach((b) => {
       b.classList.toggle('active', b.getAttribute('data-ptheme') === theme);
     });
-    syncIframeTheme();
+    syncModalIframeTheme();
   }
 
-  function renderCode(ex, tabId = 'full') {
+  function renderCode(it, tabId = 'full') {
     const tabs = [
-      { id: 'full', label: 'Full HTML', content: ex.fullHtml },
-      { id: 'snippet', label: 'Snippet', content: extractSnippet(ex) },
-      ...ex.files.map((f, i) => ({ id: `f-${i}`, label: f.name, content: f.content })),
+      { id: 'full', label: 'Full HTML', content: it.fullHtml },
+      { id: 'snippet', label: 'Snippet', content: extractSnippet(it) },
+      ...it.files.map((f, i) => ({ id: `f-${i}`, label: f.name, content: f.content })),
     ];
     const active = tabs.find((t) => t.id === tabId) || tabs[0];
     currentCodeText = active.content;
@@ -262,21 +394,21 @@
   }
 
   function openModal(slug) {
-    const ex = bySlug.get(slug);
-    if (!ex) return;
-    currentEx = ex;
+    const it = bySlug.get(slug);
+    if (!it) return;
+    currentItem = it;
 
-    modalTitle.textContent = ex.name;
-    modalCat.textContent = ex.category;
-    modalOpenLink.href = ex.previewUrl;
+    modalTitle.textContent = it.name;
+    modalCat.textContent = sectionsById.get(it.sectionId)?.title || it.sectionId;
+    modalOpenLink.href = it.previewUrl;
 
     const siteTheme = document.documentElement.getAttribute('data-theme') || 'light';
     setPreviewTheme(siteTheme);
     setViewport('desktop');
     setModalMode('preview');
-    renderCode(ex, 'full');
+    renderCode(it, 'full');
 
-    previewIframe.src = ex.previewUrl;
+    previewIframe.src = it.previewUrl;
     modalEl.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
 
@@ -289,18 +421,26 @@
     modalEl.classList.add('hidden');
     previewIframe.src = 'about:blank';
     document.body.style.overflow = '';
-    if (window.history && window.history.replaceState && window.location.hash.startsWith('#preview=')) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (window.history && window.history.replaceState) {
+      if (activeSection !== 'all') {
+        window.history.replaceState(null, '', `#section=${encodeURIComponent(activeSection)}`);
+      } else {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
     }
   }
 
   // Events
   document.addEventListener('click', (e) => {
-    const catBtn = e.target.closest('[data-cat]');
-    if (catBtn) {
-      activeCategory = catBtn.getAttribute('data-cat');
-      renderPills();
-      renderGrid();
+    const openSecCard = e.target.closest('[data-open-sec]');
+    if (openSecCard) {
+      selectSection(openSecCard.getAttribute('data-open-sec'));
+      return;
+    }
+
+    const secPill = e.target.closest('[data-sec]');
+    if (secPill) {
+      selectSection(secPill.getAttribute('data-sec'));
       return;
     }
 
@@ -312,10 +452,10 @@
 
     const copyBtn = e.target.closest('[data-copy]');
     if (copyBtn) {
-      const ex = bySlug.get(copyBtn.getAttribute('data-copy'));
-      if (ex) {
-        copyText(ex.fullHtml, copyBtn, 'Copied!');
-        showToast(`Copied "${ex.name}" HTML`);
+      const it = bySlug.get(copyBtn.getAttribute('data-copy'));
+      if (it) {
+        copyText(it.fullHtml, copyBtn, 'Copied!');
+        showToast(`Copied "${it.name}" HTML`);
       }
       return;
     }
@@ -339,8 +479,8 @@
     }
 
     const ctabBtn = e.target.closest('[data-ctab]');
-    if (ctabBtn && currentEx) {
-      renderCode(currentEx, ctabBtn.getAttribute('data-ctab'));
+    if (ctabBtn && currentItem) {
+      renderCode(currentItem, ctabBtn.getAttribute('data-ctab'));
       return;
     }
 
@@ -350,6 +490,12 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    if (e.target.matches('.section-card[data-open-sec]') && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      selectSection(e.target.getAttribute('data-open-sec'));
+      return;
+    }
+
     if (e.target.matches('.card-thumb[data-preview]') && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
       openModal(e.target.getAttribute('data-preview'));
@@ -368,17 +514,28 @@
     }
   });
 
+  brandHomeLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    query = '';
+    searchInput.value = '';
+    selectSection('all');
+  });
+
+  backToSectionsBtn.addEventListener('click', () => {
+    query = '';
+    searchInput.value = '';
+    selectSection('all');
+  });
+
   searchInput.addEventListener('input', (e) => {
     query = e.target.value;
-    renderGrid();
+    renderView();
   });
 
   resetBtn.addEventListener('click', () => {
-    activeCategory = 'all';
     query = '';
     searchInput.value = '';
-    renderPills();
-    renderGrid();
+    selectSection('all');
   });
 
   themeToggleBtn.addEventListener('click', () => {
@@ -386,19 +543,19 @@
     applySiteTheme(cur === 'dark' ? 'light' : 'dark');
   });
 
-  previewIframe.addEventListener('load', syncIframeTheme);
+  previewIframe.addEventListener('load', syncModalIframeTheme);
   modalCloseBtn.addEventListener('click', closeModal);
 
   modalCopyHtmlBtn.addEventListener('click', () => {
-    if (!currentEx) return;
-    copyText(currentEx.fullHtml, modalCopyHtmlBtn, 'Copied!');
-    showToast(`Copied "${currentEx.name}" full HTML`);
+    if (!currentItem) return;
+    copyText(currentItem.fullHtml, modalCopyHtmlBtn, 'Copied!');
+    showToast(`Copied "${currentItem.name}" full HTML`);
   });
 
   modalCopySnippetBtn.addEventListener('click', () => {
-    if (!currentEx) return;
-    copyText(extractSnippet(currentEx), modalCopySnippetBtn, 'Copied!');
-    showToast(`Copied "${currentEx.name}" snippet`);
+    if (!currentItem) return;
+    copyText(extractSnippet(currentItem), modalCopySnippetBtn, 'Copied!');
+    showToast(`Copied "${currentItem.name}" snippet`);
   });
 
   modalCopyFileBtn.addEventListener('click', () => {
@@ -409,11 +566,20 @@
 
   // Init
   initTheme();
-  renderPills();
-  renderGrid();
+  const hash = window.location.hash;
+  const secMatch = hash.match(/^#section=([a-z0-9-]+)$/i);
+  const prevMatch = hash.match(/^#preview=([a-z0-9-]+)$/i);
 
-  const hashMatch = window.location.hash.match(/^#preview=([a-z0-9-]+)$/i);
-  if (hashMatch && bySlug.has(hashMatch[1])) {
-    openModal(hashMatch[1]);
+  if (secMatch && sectionsById.has(secMatch[1])) {
+    activeSection = secMatch[1];
+  } else if (prevMatch && bySlug.has(prevMatch[1])) {
+    activeSection = bySlug.get(prevMatch[1]).sectionId;
+  }
+
+  renderPills();
+  renderView();
+
+  if (prevMatch && bySlug.has(prevMatch[1])) {
+    openModal(prevMatch[1]);
   }
 })();

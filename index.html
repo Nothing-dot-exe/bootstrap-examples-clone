@@ -3,24 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>UI Templates — 40 Ready-to-Copy Layouts</title>
+    <title>UI Components — Separated Ready-to-Copy Layouts</title>
     <link rel="stylesheet" href="assets/css/minimal.css" />
   </head>
   <body>
     <header class="topbar">
       <div class="container topbar-inner">
-        <div class="brand">
+        <a href="#top" id="brandHomeLink" class="brand">
           <span class="brand-mark">UI</span>
-          <span>Templates</span>
-          <span class="brand-count">40</span>
-        </div>
+          <span>Components</span>
+          <span id="totalBadge" class="brand-count">104</span>
+        </a>
 
         <div class="topbar-controls">
           <div class="search-box">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
             </svg>
-            <input id="searchInput" class="search-input" type="search" placeholder="Search templates…" autocomplete="off" />
+            <input id="searchInput" class="search-input" type="search" placeholder="Search all 104 components…" autocomplete="off" />
             <span class="search-kbd">⌘K</span>
           </div>
 
@@ -39,25 +39,35 @@
     <main class="container">
       <div class="filter-row">
         <div id="categoryPills" class="pills"></div>
-        <div id="resultMeta" class="result-meta">40 of 40 templates</div>
+        <div id="resultMeta" class="result-meta">15 sections</div>
       </div>
 
-      <section id="templatesGrid" class="grid" aria-label="Templates"></section>
+      <div id="sectionBar" class="section-bar hidden">
+        <div class="section-bar-left">
+          <button id="backToSectionsBtn" class="back-btn" type="button">← All Sections</button>
+          <div>
+            <h1 id="sectionHeading" class="section-heading">Section</h1>
+            <p id="sectionSub" class="section-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <section id="templatesGrid" class="grid" aria-label="Components"></section>
 
       <div id="emptyState" class="empty hidden">
-        <h3>No matching templates</h3>
-        <p>Try another keyword or switch category.</p>
-        <button id="resetBtn" class="btn btn-primary" type="button">Show all</button>
+        <h3>No matching components</h3>
+        <p>Try another keyword or switch section.</p>
+        <button id="resetBtn" class="btn btn-primary" type="button">Back to all sections</button>
       </div>
     </main>
 
-    <!-- Simple Minimal Preview & Code Modal -->
+    <!-- Clean Minimal Preview & Code Modal -->
     <div id="previewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-window">
         <div class="modal-bar">
           <div class="modal-title-group">
             <h2 id="modalTitle" class="modal-title">Preview</h2>
-            <span id="modalCat" class="card-tag">Category</span>
+            <span id="modalCat" class="card-tag">Section</span>
           </div>
 
           <div class="modal-controls">
@@ -85,7 +95,7 @@
 
         <div id="previewStage" class="modal-stage">
           <div id="frameWrap" class="frame-wrap">
-            <iframe id="previewIframe" title="Template preview"></iframe>
+            <iframe id="previewIframe" title="Component preview"></iframe>
           </div>
         </div>
 
@@ -101,7 +111,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="assets/js/examples-data.js"></script>
+    <script src="assets/js/components-data.js"></script>
     <script src="assets/js/app.js"></script>
   </body>
 </html>

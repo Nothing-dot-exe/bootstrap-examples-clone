@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inbox / List-Group Sidebar</title>
+    <script src="../../examples/assets/js/color-modes.js"></script>
+    <link href="../../examples/assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <style>
+/* sidebars.css */
+body {
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+}
+
+html {
+  height: -webkit-fill-available;
+}
+
+main {
+  height: 100vh;
+  height: -webkit-fill-available;
+  max-height: 100vh;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.dropdown-toggle:not(:focus) { outline: 0; }
+
+.btn-toggle {
+  padding: .25rem .5rem;
+  font-weight: 600;
+  color: var(--bs-emphasis-color);
+  background-color: transparent;
+}
+.btn-toggle:hover,
+.btn-toggle:focus {
+  color: rgba(var(--bs-emphasis-color-rgb), .85);
+  background-color: var(--bs-tertiary-bg);
+}
+
+.btn-toggle::before {
+  width: 1.25em;
+  line-height: 0;
+  content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='rgba%280,0,0,.5%29' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M5 14l6-6-6-6'/%3e%3c/svg%3e");
+  transition: transform .35s ease;
+  transform-origin: .5em 50%;
+}
+
+[data-bs-theme="dark"] .btn-toggle::before {
+  content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='rgba%28255,255,255,.5%29' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M5 14l6-6-6-6'/%3e%3c/svg%3e");
+}
+
+.btn-toggle[aria-expanded="true"] {
+  color: rgba(var(--bs-emphasis-color-rgb), .85);
+}
+.btn-toggle[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+
+.btn-toggle-nav a {
+  padding: .1875rem .5rem;
+  margin-top: .125rem;
+  margin-left: 1.25rem;
+}
+.btn-toggle-nav a:hover,
+.btn-toggle-nav a:focus {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.scrollarea {
+  overflow-y: auto;
+}
+    </style>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="bootstrap" viewBox="0 0 118 94">
+        <title>Bootstrap</title>
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M24.509 0c-6.733 0-11.715 5.893-11.492 12.284.214 6.14-.064 14.092-2.066 20.577C8.943 39.365 5.547 43.485 0 44.014v5.972c5.547.529 8.943 4.649 10.951 11.153 2.002 6.485 2.28 14.437 2.066 20.577C12.794 88.106 17.776 94 24.51 94H93.5c6.733 0 11.714-5.893 11.491-12.284-.214-6.14.064-14.092 2.066-20.577 2.009-6.504 5.396-10.624 10.943-11.153v-5.972c-5.547-.529-8.934-4.649-10.943-11.153-2.002-6.484-2.28-14.437-2.066-20.577C105.214 5.894 100.233 0 93.5 0H24.508zM80 57.863C80 66.663 73.436 72 62.543 72H44a2 2 0 01-2-2V24a2 2 0 012-2h18.437c9.083 0 15.044 4.92 15.044 12.474 0 5.302-4.01 10.049-9.119 10.88v.277C75.317 46.394 80 51.21 80 57.863zM60.521 28.34H49.948v14.934h8.905c6.884 0 10.68-2.772 10.68-7.727 0-4.643-3.264-7.207-9.012-7.207zM49.948 49.2v16.458H60.91c7.167 0 10.964-2.876 10.964-8.281 0-5.406-3.903-8.178-11.425-8.178H49.948z"
+        ></path>
+      </symbol>
+    </svg>
+
+    <main class="d-flex flex-nowrap justify-content-center">
+<div
+        class="d-flex flex-column align-items-stretch flex-shrink-0 bg-body-tertiary"
+        style="width: 380px"
+      >
+        <a
+          href="/"
+          class="d-flex align-items-center flex-shrink-0 p-3 link-body-emphasis text-decoration-none border-bottom"
+        >
+          <svg
+            class="bi pe-none me-2"
+            width="30"
+            height="24"
+            aria-hidden="true"
+          >
+            <use xlink:href="#bootstrap"></use>
+          </svg>
+          <span class="fs-5 fw-semibold">List group</span>
+        </a>
+        <div class="list-group list-group-flush border-bottom scrollarea">
+          <a
+            href="#"
+            class="list-group-item list-group-item-action active py-3 lh-sm"
+            aria-current="true"
+          >
+            <div
+              class="d-flex w-100 align-items-center justify-content-between"
+            >
+              <strong class="mb-1">List group item heading</strong>
+              <small>Wed</small>
+            </div>
+            <div class="col-10 mb-1 small">
+              Some placeholder content in a paragraph below the heading and
+              date.
+            </div>
+          </a>
+          <a href="#" class="list-group-item list-group-item-action py-3 lh-sm">
+            <div
+              class="d-flex w-100 align-items-center justify-content-between"
+            >
+              <strong class="mb-1">List group item heading</strong>
+              <small class="text-body-secondary">Tues</small>
+            </div>
+            <div class="col-10 mb-1 small">
+              Some placeholder content in a paragraph below the heading and
+              date.
+            </div>
+          </a>
+          <a href="#" class="list-group-item list-group-item-action py-3 lh-sm">
+            <div
+              class="d-flex w-100 align-items-center justify-content-between"
+            >
+              <strong class="mb-1">List group item heading</strong>
+              <small class="text-body-secondary">Mon</small>
+            </div>
+            <div class="col-10 mb-1 small">
+              Some placeholder content in a paragraph below the heading and
+              date.
+            </div>
+          </a>
+          <a
+            href="#"
+            class="list-group-item list-group-item-action py-3 lh-sm"
+            aria-current="true"
+          >
+            <div
+              class="d-flex w-100 align-items-center justify-content-between"
+            >
+              <strong class="mb-1">List group item heading</strong>
+              <small class="text-body-secondary">Wed</small>
+            </div>
+            <div class="col-10 mb-1 small">
+              Some placeholder content in a paragraph below the heading and
+              date.
+            </div>
+          </a>
+          <a href="#" class="list-group-item list-group-item-action py-3 lh-sm">
+            <div
+              class="d-flex w-100 align-items-center justify-content-between"
+            >
+              <strong class="mb-1">List group item heading</strong>
+              <small class="text-body-secondary">Tues</small>
+            </div>
+            <div class="col-10 mb-1 small">
+              Some placeholder content in a paragraph below the heading and
+              date.
+            </div>
+          </a>
+          <a href="#" class="list-group-item list-group-item-action py-3 lh-sm">
+            <div
+              class="d-flex w-100 align-items-center justify-content-between"
+            >
+              <strong class="mb-1">List group item heading</strong>
+              <small class="text-body-secondary">Mon</small>
+            </div>
+            <div class="col-10 mb-1 small">
+              Some placeholder content in a paragraph below the heading and
+              date.
+            </div>
+          </a>
+          <a
+            href="#"
+            class="list-group-item list-group-item-action py-3 lh-sm"
+            aria-current="true"
+          >
+            <div
+              class="d-flex w-100 align-items-center justify-content-between"
+            >
+              <strong class="mb-1">List group item heading</strong>
+              <small class="text-body-secondary">Wed</small>
+            </div>
+            <div class="col-10 mb-1 small">
+              Some placeholder content in a paragraph below the heading and
+              date.
+            </div>
+          </a>
+          <a href="#" class="list-group-item list-group-item-action py-3 lh-sm">
+            <div
+              class="d-flex w-100 align-items-center justify-content-between"
+            >
+              <strong class="mb-1">List group item heading</strong>
+              <small class="text-body-secondary">Tues</small>
+            </div>
+            <div class="col-10 mb-1 small">
+              Some placeholder content in a paragraph below the heading and
+              date.
+            </div>
+          </a>
+          <a href="#" class="list-group-item list-group-item-action py-3 lh-sm">
+            <div
+              class="d-flex w-100 align-items-center justify-content-between"
+            >
+              <strong class="mb-1">List group item heading</strong>
+              <small class="text-body-secondary">Mon</small>
+            </div>
+            <div class="col-10 mb-1 small">
+              Some placeholder content in a paragraph below the heading and
+              date.
+            </div>
+          </a>
+          <a
+            href="#"
+            class="list-group-item list-group-item-action py-3 lh-sm"
+            aria-current="true"
+          >
+            <div
+              class="d-flex w-100 align-items-center justify-content-between"
+            >
+              <strong class="mb-1">List group item heading</strong>
+              <small class="text-body-secondary">Wed</small>
+            </div>
+            <div class="col-10 mb-1 small">
+              Some placeholder content in a paragraph below the heading and
+              date.
+            </div>
+          </a>
+          <a href="#" class="list-group-item list-group-item-action py-3 lh-sm">
+            <div
+              class="d-flex w-100 align-items-center justify-content-between"
+            >
+              <strong class="mb-1">List group item heading</strong>
+              <small class="text-body-secondary">Tues</small>
+            </div>
+            <div class="col-10 mb-1 small">
+              Some placeholder content in a paragraph below the heading and
+              date.
+            </div>
+          </a>
+          <a href="#" class="list-group-item list-group-item-action py-3 lh-sm">
+            <div
+              class="d-flex w-100 align-items-center justify-content-between"
+            >
+              <strong class="mb-1">List group item heading</strong>
+              <small class="text-body-secondary">Mon</small>
+            </div>
+            <div class="col-10 mb-1 small">
+              Some placeholder content in a paragraph below the heading and
+              date.
+            </div>
+          </a>
+        </div>
+      </div>
+</main>
+    <script src="../../examples/assets/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+/* sidebars.js */
+/* global bootstrap: false */
+(() => {
+  'use strict'
+  const tooltipTriggerList = Array.from(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+  tooltipTriggerList.forEach(tooltipTriggerEl => {
+    new bootstrap.Tooltip(tooltipTriggerEl)
+  })
+})()
+    </script>
+  </body>
+</html>

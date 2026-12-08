@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spinner Loading Buttons</title>
+    <script src="../../examples/assets/js/color-modes.js"></script>
+    <link href="../../examples/assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+    
+    
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="arrow-right-short" viewBox="0 0 16 16">
+        <path
+          fill-rule="evenodd"
+          d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+        ></path>
+      </symbol>
+    </svg>
+
+    <div class="d-flex gap-2 justify-content-center py-5">
+      <button
+        class="btn btn-primary d-inline-flex align-items-center"
+        type="button"
+      >
+        Primary icon
+        <svg class="bi ms-1" width="20" height="20" aria-hidden="true">
+          <use xlink:href="#arrow-right-short"></use>
+        </svg>
+      </button>
+      <button
+        class="btn btn-outline-secondary d-inline-flex align-items-center"
+        type="button"
+      >
+        Secondary icon
+        <svg class="bi ms-1" width="20" height="20" aria-hidden="true">
+          <use xlink:href="#arrow-right-short"></use>
+        </svg>
+      </button>
+    </div>
+    <script src="../../examples/assets/dist/js/bootstrap.bundle.min.js"></script>
+    
+    
+  </body>
+</html>
